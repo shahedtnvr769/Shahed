@@ -11,6 +11,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "projects/*.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "api/send-email.js",
       "use": "@vercel/node"
     }
@@ -23,6 +27,10 @@
     {
       "src": "/profile.jpg",
       "dest": "/profile.jpg"
+    },
+    {
+      "src": "/projects/(.*)",
+      "dest": "/projects/$1"
     },
     {
       "src": "/(.*)",

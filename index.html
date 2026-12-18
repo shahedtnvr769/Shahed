@@ -606,88 +606,90 @@
         <!-- Selected Works (Split Layout) -->
         <section class="py-16 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-[#1f1726]/10"
             id="works">
-            <div class="flex items-center justify-between mb-8 md:mb-16 border-b border-[#1f1726]/10 pb-4 md:pb-8">
+            <div class="flex items-center justify-between mb-4 md:mb-6 border-b border-[#1f1726]/10 pb-4 md:pb-6">
                 <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">My Project</h2>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-center">
-                <!-- Left Column: Large Showcase Image -->
-                <div class="col-span-1 lg:col-span-7 relative group">
-                    <!-- Floating tape/frame details for luxury feel -->
-                    <div
-                        class="absolute -top-3 -left-3 w-12 h-12 border-t border-l border-primary/40 pointer-events-none">
-                    </div>
-                    <div
-                        class="absolute -bottom-3 -right-3 w-12 h-12 border-b border-r border-primary/40 pointer-events-none">
-                    </div>
+            <div class="relative lg:flex lg:items-center lg:gap-6">
+                <!-- Left Arrow (Desktop: left side of Flag Globe) -->
+                <button id="showcase-prev-btn" onclick="prevShowcase()" aria-label="Previous project"
+                    class="showcase-prev-btn hidden lg:flex flex-shrink-0 w-12 h-12 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed z-20">
+                    <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+                </button>
 
-                    <div
-                        class="relative aspect-[4/3] w-full rounded overflow-hidden border border-[#1f1726]/15 shadow-[0_25px_60px_rgba(40,25,55,0.16)] bg-white/40">
-                        <img id="showcase-image" alt="Content Visual"
-                            class="w-full h-full object-cover transition-all duration-700 hover:scale-[1.03] opacity-100"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvqcmKkJL9BoZ2x8Gpe8qZMIXUVZOePd-hFL8my9KMy1oz1u8Yk_MpbIonWGi6fUp3KibFrpsBsaa5zT-Oqj_E52Y7zAj7Ns90r2b9vs3Ar1lNHDkF6KgUxPz0d1n6O5jXvXhOyy8RSJ1DY-FNYrWQvyUwYj2S4qwp7wFxIQWGcSKJs9I75FuYLkO1cR7KtqOiYX-B97D3325MmD7ybTL_g65RZWGBdv32Ww81pZwxBANx5b3HcdeCloGW0h0zyQRN-Alf2SSJMc">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-t from-[#1f1726]/15 to-transparent pointer-events-none">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Editorial Showcase Details -->
-                <div class="col-span-1 lg:col-span-5 flex flex-col justify-between h-full min-h-[300px] py-4">
-                    <div class="space-y-4">
-                        <!-- Category and Tag -->
-                        <div class="flex items-center space-x-3">
-                            <span id="showcase-category"
-                                class="font-label-caps text-label-caps text-primary tracking-[0.25em] uppercase">01 /
-                                Editorial</span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
-                            <span
-                                class="font-label-caps text-[10px] text-on-surface-variant tracking-wider uppercase font-bold">Showcase
-                                View</span>
+                <!-- Center 12-Column Content -->
+                <div class="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
+                    <!-- Left Column: Flag Globe / Visual -->
+                    <div class="col-span-1 lg:col-span-7 relative group lg:-mt-2">
+                        <div id="showcase-stage"
+                            class="relative h-[380px] sm:h-[420px] lg:h-[440px] w-full rounded overflow-hidden bg-transparent">
+                            <iframe id="showcase-frame" title="CV for Visa — Interactive Flag Globe"
+                                src="projects/cv-for-visa.html"
+                                allowtransparency="true"
+                                class="w-full h-full border-0 block bg-transparent transition-all duration-500 opacity-100"
+                                loading="lazy"></iframe>
+                            <img id="showcase-image" alt="Content Visual"
+                                class="hidden w-full h-full object-cover transition-all duration-500 hover:scale-[1.03] opacity-0"
+                                src="">
+                            <div id="showcase-overlay"
+                                class="hidden absolute inset-0 bg-gradient-to-t from-[#1f1726]/15 to-transparent pointer-events-none">
+                            </div>
                         </div>
 
-                        <!-- Main Title -->
-                        <h3 id="showcase-title"
-                            class="font-display-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface tracking-tight leading-tight transition-all duration-500">
-                            The Silence of Brutalism</h3>
-
-                        <!-- Divider -->
-                        <div class="w-16 h-[1px] bg-primary/40 my-4"></div>
-
-                        <!-- Description -->
-                        <p id="showcase-description"
-                            class="font-body-lg text-[13px] sm:text-base md:text-body-lg text-on-surface-variant leading-relaxed">A photographic
-                            exploration of concrete monoliths and their quiet presence in urban landscapes, capturing
-                            the raw textures and stark forms.</p>
-                    </div>
-
-                    <!-- Navigation & Index Counter -->
-                    <div class="flex items-center justify-between pt-8 border-t border-[#1f1726]/10 mt-8">
-                        <div class="flex items-center space-x-4">
-                            <!-- Prev Button -->
-                            <button onclick="prevShowcase()"
-                                class="w-12 h-12 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer">
+                        <!-- Mobile Arrows: Below Flag Globe, left & right spaced apart -->
+                        <div class="flex lg:hidden items-center justify-between px-6 sm:px-10 mt-2 mb-1">
+                            <button onclick="prevShowcase()" aria-label="Previous project"
+                                class="showcase-prev-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
                                 <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
                             </button>
-                            <!-- Next Button -->
-                            <button onclick="nextShowcase(true)"
-                                class="w-12 h-12 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer">
+                            <button onclick="nextShowcase(true)" aria-label="Next project"
+                                class="showcase-next-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
                                 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Right Column: Project Details (aligned straight across with CV coin & flags) -->
+                    <div class="col-span-1 lg:col-span-5 flex flex-col justify-center lg:-mt-2 py-1 lg:py-2">
+                        <div id="showcase-details" class="space-y-3.5 sm:space-y-4 transition-all duration-500">
+                            <!-- Project Number -->
+                            <div class="flex items-center">
+                                <span id="showcase-category"
+                                    class="font-label-caps text-label-caps text-primary tracking-[0.25em] uppercase">Project 1</span>
+                            </div>
+
+                            <!-- Main Title -->
+                            <h3 id="showcase-title"
+                                class="font-display-lg text-xl sm:text-2xl md:text-headline-lg text-on-surface tracking-tight leading-tight transition-all duration-500">CV for Visa</h3>
+
+                            <!-- Divider -->
+                            <div class="w-16 h-[1px] bg-primary/40 my-3"></div>
+
+                            <!-- Description -->
+                            <p id="showcase-description"
+                                class="font-body-lg text-[13px] sm:text-base md:text-body-lg text-on-surface-variant leading-relaxed">A curated collection of European and Asian CV templates and visa formats, neatly organized into dedicated categories so you can easily choose, customize, and create your own CV to match your needs.</p>
+                        </div>
+
                         <!-- Counter -->
-                        <span id="showcase-counter" class="font-sans font-bold text-sm tracking-widest text-primary">1 /
-                            3</span>
+                        <div class="flex items-center justify-end pt-4 border-t border-[#1f1726]/10 mt-5">
+                            <span id="showcase-counter" class="font-sans font-bold text-sm tracking-widest text-primary">1 / 1</span>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Right Arrow (Desktop: right side of CV for Visa text) -->
+                <button id="showcase-next-btn" onclick="nextShowcase(true)" aria-label="Next project"
+                    class="showcase-next-btn hidden lg:flex flex-shrink-0 w-12 h-12 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed z-20">
+                    <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+                </button>
             </div>
 
-            <!-- Thumbnails Bar -->
-            <div class="mt-12 flex flex-col space-y-4">
+            <!-- Thumbnails / Project Strip Bar (shown automatically when multiple projects exist) -->
+            <div id="project-index-wrap" class="hidden mt-10 md:mt-12 flex flex-col space-y-4">
                 <span
-                    class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Collection
+                    class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Project
                     Index</span>
-                <div id="thumbnails-container" class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
+                <div id="thumbnails-container" class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar scroll-smooth snap-x">
                     <!-- Rendered dynamically -->
                 </div>
             </div>
@@ -1240,28 +1242,15 @@
             if (bar) bar.style.width = scrolled + '%';
         });
 
-        // Static portfolio contents (read-only)
+        // Portfolio projects list (supports interactive HTML projects via htmlUrl or images via imageUrl)
         const PORTFOLIO_CONTENTS = [
             {
-                id: 'default-1',
-                title: "The Silence of Brutalism",
-                category: "01 / Editorial",
-                description: "A photographic exploration of concrete monoliths and their quiet presence in urban landscapes, capturing the raw textures and stark forms.",
-                imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDvvqcmKkJL9BoZ2x8Gpe8qZMIXUVZOePd-hFL8my9KMy1oz1u8Yk_MpbIonWGi6fUp3KibFrpsBsaa5zT-Oqj_E52Y7zAj7Ns90r2b9vs3Ar1lNHDkF6KgUxPz0d1n6O5jXvXhOyy8RSJ1DY-FNYrWQvyUwYj2S4qwp7wFxIQWGcSKJs9I75FuYLkO1cR7KtqOiYX-B97D3325MmD7ybTL_g65RZWGBdv32Ww81pZwxBANx5b3HcdeCloGW0h0zyQRN-Alf2SSJMc"
-            },
-            {
-                id: 'default-2',
-                title: "Ethereal Solitude",
-                category: "02 / Conceptual",
-                description: "A study on minimal space, isolation, and natural light casting soft shadows on clean walls, evoking deep contemplation.",
-                imageUrl: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=80"
-            },
-            {
-                id: 'default-3',
-                title: "Geometric Symphony",
-                category: "03 / Architecture",
-                description: "Focusing on sharp architectural lines and contrasting shadows, this project highlights modern structures in abstract forms.",
-                imageUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                id: 'project-1',
+                title: "CV for Visa",
+                category: "Project 1",
+                description: "A curated collection of European and Asian CV templates and visa formats, neatly organized into dedicated categories so you can easily choose, customize, and create your own CV to match your needs.",
+                type: "html",
+                htmlUrl: "projects/cv-for-visa.html"
             }
         ];
 
@@ -1275,7 +1264,7 @@
             bio1: "Md. Shahed is a passionate Website Creator and Data Entry Specialist dedicated to building functional websites and managing accurate data solutions. Combining design skills with attention to detail, he helps businesses build their online presence and organize critical data efficiently.",
             bio2: "Focused on modern web design tools and precise data entry tasks, Shahed aims to deliver clean, fast-responsive websites and reliable database management for businesses looking to grow.",
             onlineSkills: "WEB DESIGN, WEBSITE CREATION, DATA ENTRY, DATA MANAGEMENT, WORDPRESS / ELEMENTOR, EXCEL & SPREADSHEETS",
-            offlineSkills: "HOTEL MANAGEMENT, HOSPITALITY SERVICES, AGRICULTURAL KNOWLEDGE, AGRI-TECH / FARM MANAGEMENT, OPERATIONS MANAGEMENT",
+            offlineSkills: "HOTEL MANAGEMENT, HOSPITALITY SERVICES, AGRICULTURAL KNOWLEDGE, GARDENING, OPERATIONS MANAGEMENT",
             heroImageUrl: "profile.jpg",
             heroTitleColor: "#1f1726",
             heroTitleFont: "'Fraunces', Georgia, serif"
@@ -1283,64 +1272,144 @@
 
         let currentIndex = 0;
         let showcaseInterval = null;
-        const SHOWCASE_AUTOPLAY_DELAY = 4000;
+        let showcasePaused = false;
+        let lastRenderedProjectId = null;
+        const SHOWCASE_AUTOPLAY_DELAY = 6000;
 
         function initPortfolio() {
             renderProfile();
             renderShowcase();
+            bindShowcaseHoverPause();
             startShowcaseAutoplay();
         }
 
+        function bindShowcaseHoverPause() {
+            const stage = document.getElementById('showcase-stage');
+            if (!stage || stage.dataset.hoverBound) return;
+            stage.dataset.hoverBound = '1';
+            stage.addEventListener('mouseenter', () => { showcasePaused = true; });
+            stage.addEventListener('mouseleave', () => { showcasePaused = false; });
+        }
+
         function renderShowcase() {
+            const showcaseFrame = document.getElementById('showcase-frame');
             const showcaseImg = document.getElementById('showcase-image');
+            const showcaseOverlay = document.getElementById('showcase-overlay');
+            const detailsEl = document.getElementById('showcase-details');
             const titleEl = document.getElementById('showcase-title');
             const catEl = document.getElementById('showcase-category');
             const descEl = document.getElementById('showcase-description');
             const counterEl = document.getElementById('showcase-counter');
 
-            if (!showcaseImg || PORTFOLIO_CONTENTS.length === 0) return;
+            if (PORTFOLIO_CONTENTS.length === 0) return;
 
             if (currentIndex >= PORTFOLIO_CONTENTS.length) currentIndex = PORTFOLIO_CONTENTS.length - 1;
             if (currentIndex < 0) currentIndex = 0;
 
             const item = PORTFOLIO_CONTENTS[currentIndex];
-            showcaseImg.style.opacity = '0';
-            setTimeout(() => {
-                showcaseImg.src = item.imageUrl;
-                titleEl.innerText = item.title;
-                catEl.innerText = item.category;
-                descEl.innerText = item.description;
-                counterEl.innerText = (currentIndex + 1) + ' / ' + PORTFOLIO_CONTENTS.length;
-                showcaseImg.style.opacity = '1';
-            }, 200);
+            const hasMultiple = PORTFOLIO_CONTENTS.length > 1;
+            document.querySelectorAll('.showcase-prev-btn').forEach(btn => { btn.disabled = !hasMultiple; });
+            document.querySelectorAll('.showcase-next-btn').forEach(btn => { btn.disabled = !hasMultiple; });
+
+            const applyContent = () => {
+                if (item.htmlUrl && showcaseFrame) {
+                    if (showcaseImg) {
+                        showcaseImg.classList.add('hidden');
+                        showcaseImg.style.opacity = '0';
+                    }
+                    if (showcaseOverlay) showcaseOverlay.classList.add('hidden');
+                    showcaseFrame.classList.remove('hidden');
+                    if (showcaseFrame.getAttribute('src') !== item.htmlUrl) {
+                        showcaseFrame.setAttribute('src', item.htmlUrl);
+                    }
+                    showcaseFrame.title = item.title || 'Project Preview';
+                    showcaseFrame.style.opacity = '1';
+                } else if (showcaseImg) {
+                    if (showcaseFrame) {
+                        showcaseFrame.classList.add('hidden');
+                        showcaseFrame.style.opacity = '0';
+                    }
+                    if (showcaseOverlay) showcaseOverlay.classList.remove('hidden');
+                    showcaseImg.classList.remove('hidden');
+                    showcaseImg.src = item.imageUrl || '';
+                    showcaseImg.style.opacity = '1';
+                }
+
+                if (titleEl) titleEl.innerText = item.title;
+                if (catEl) catEl.innerText = item.category;
+                if (descEl) descEl.innerText = item.description;
+                if (counterEl) counterEl.innerText = (currentIndex + 1) + ' / ' + PORTFOLIO_CONTENTS.length;
+                if (detailsEl) detailsEl.style.opacity = '1';
+                lastRenderedProjectId = item.id;
+            };
+
+            // Avoid unnecessary fade/reload on initial render when matching iframe is already mounted
+            if (lastRenderedProjectId === null) {
+                applyContent();
+            } else {
+                if (showcaseFrame && !showcaseFrame.classList.contains('hidden')) showcaseFrame.style.opacity = '0';
+                if (showcaseImg && !showcaseImg.classList.contains('hidden')) showcaseImg.style.opacity = '0';
+                if (detailsEl) detailsEl.style.opacity = '0';
+                setTimeout(applyContent, 220);
+            }
 
             renderThumbnails();
         }
 
         function renderThumbnails() {
+            const indexWrap = document.getElementById('project-index-wrap');
             const container = document.getElementById('thumbnails-container');
             if (!container) return;
+
+            if (indexWrap) {
+                indexWrap.classList.toggle('hidden', PORTFOLIO_CONTENTS.length <= 1);
+            }
+            if (PORTFOLIO_CONTENTS.length <= 1) {
+                container.innerHTML = '';
+                return;
+            }
 
             container.innerHTML = '';
             PORTFOLIO_CONTENTS.forEach((item, index) => {
                 const isActive = index === currentIndex;
                 const activeClasses = isActive
-                    ? 'border-primary scale-105 opacity-100 shadow-[0_4px_12px_rgba(156,108,30,0.3)]'
-                    : 'border-[#1f1726]/15 opacity-70 hover:opacity-100 hover:scale-102';
+                    ? 'border-primary bg-white/80 shadow-[0_6px_18px_rgba(156,108,30,0.2)]'
+                    : 'border-[#1f1726]/15 bg-white/40 opacity-75 hover:opacity-100 hover:border-primary/40';
 
-                container.innerHTML += `
-                    <button onclick="selectShowcase(${index})" class="relative flex-shrink-0 w-24 h-24 rounded overflow-hidden border-2 transition-all duration-300 bg-white/50 ${activeClasses} cursor-pointer">
-                        <img src="${item.imageUrl}" class="w-full h-full object-cover" alt="${item.title}">
-                        <div class="absolute inset-0 bg-white/10 hover:bg-transparent transition-colors"></div>
-                    </button>
-                `;
+                if (item.htmlUrl) {
+                    container.innerHTML += `
+                        <button onclick="selectShowcase(${index})" data-project-index="${index}" class="snap-start relative flex-shrink-0 px-4 py-3 min-w-[190px] max-w-[230px] rounded border transition-all duration-300 text-left backdrop-blur-sm ${activeClasses} cursor-pointer">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-label-caps text-[9px] text-primary tracking-[0.2em] uppercase font-bold">${item.category}</span>
+                                <span class="material-symbols-outlined text-xs text-primary/70">public</span>
+                            </div>
+                            <div class="font-headline-lg text-sm text-on-surface truncate">${item.title}</div>
+                        </button>
+                    `;
+                } else {
+                    container.innerHTML += `
+                        <button onclick="selectShowcase(${index})" data-project-index="${index}" class="snap-start relative flex-shrink-0 w-24 h-20 rounded overflow-hidden border-2 transition-all duration-300 ${activeClasses} cursor-pointer">
+                            <img src="${item.imageUrl}" class="w-full h-full object-cover" alt="${item.title}">
+                            <div class="absolute inset-0 bg-white/10 hover:bg-transparent transition-colors"></div>
+                        </button>
+                    `;
+                }
             });
+
+            // Smoothly keep the active project card centered inside the horizontal strip without scrolling the whole page
+            const activeCard = container.querySelector(`[data-project-index="${currentIndex}"]`);
+            if (activeCard && PORTFOLIO_CONTENTS.length > 1) {
+                const targetLeft = activeCard.offsetLeft - (container.clientWidth - activeCard.clientWidth) / 2;
+                container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            }
         }
 
         function startShowcaseAutoplay() {
             stopShowcaseAutoplay();
             if (PORTFOLIO_CONTENTS.length > 1) {
-                showcaseInterval = setInterval(() => nextShowcase(false), SHOWCASE_AUTOPLAY_DELAY);
+                showcaseInterval = setInterval(() => {
+                    if (!showcasePaused) nextShowcase(false);
+                }, SHOWCASE_AUTOPLAY_DELAY);
             }
         }
 
@@ -1352,20 +1421,21 @@
         }
 
         function selectShowcase(index) {
+            if (index === currentIndex && lastRenderedProjectId !== null) return;
             currentIndex = index;
             renderShowcase();
             startShowcaseAutoplay();
         }
 
         function nextShowcase(isManual = true) {
-            if (PORTFOLIO_CONTENTS.length === 0) return;
+            if (PORTFOLIO_CONTENTS.length <= 1) return;
             currentIndex = (currentIndex + 1) % PORTFOLIO_CONTENTS.length;
             renderShowcase();
             if (isManual) startShowcaseAutoplay();
         }
 
         function prevShowcase() {
-            if (PORTFOLIO_CONTENTS.length === 0) return;
+            if (PORTFOLIO_CONTENTS.length <= 1) return;
             currentIndex = (currentIndex - 1 + PORTFOLIO_CONTENTS.length) % PORTFOLIO_CONTENTS.length;
             renderShowcase();
             startShowcaseAutoplay();
