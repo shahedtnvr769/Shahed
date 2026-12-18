@@ -7,9 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  #wrap{position:relative;width:100%;height:100%;min-height:340px}
-  canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-  canvas:active{cursor:grabbing}
+  #wrap{position:relative;width:100%;height:100%;min-height:300px}
+  canvas{display:block;width:100%;height:100%;cursor:default;touch-action:pan-y}
   #tip{position:absolute;pointer-events:none;padding:8px 14px;border-radius:10px;background:rgba(10,18,40,.85);
     border:1px solid rgba(212,175,55,.6);color:#fff;font-size:14px;transform:translate(-50%,-150%);opacity:0;transition:opacity .2s;white-space:nowrap;backdrop-filter:blur(6px)}
   #tip b{color:#f2d06b}
@@ -331,7 +330,8 @@ cfg.forEach(c=>{
 /* ---------- Interaction ---------- */
 let coinA=0,coinS=0,coinT=0;
 const RING_BASE=.13;let ringV=RING_BASE,ringDir=1,ringS=0,ringT=0,ringLastDx=0;
-let dragging=false,mode='scene',moved=0,px=0,py=0,velX=0,velY=0,rotX=0.5,rotY=0,selected=null,lastMoveT=0,sceneT=0,sampX=0,sampY=0;
+const BASE_ROT_X=0.5,BASE_ROT_Y=0;
+let dragging=false,mode='none',moved=0,px=0,py=0,velX=0,velY=0,rotX=BASE_ROT_X,rotY=BASE_ROT_Y,selected=null,lastMoveT=0,sceneT=0,sceneIdle=0,sampX=0,sampY=0;
 const dom=renderer.domElement;
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(9,9);ray.layers.enable(1);let hovered=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -343,12 +343,27 @@ function setMouse(e){const r=dom.getBoundingClientRect();
 function pickCoin(){ray.setFromCamera(mouse,camera);return ray.intersectObjects(coinMeshes,false).length>0;}
 function pick(){ray.setFromCamera(mouse,camera);
   const h=ray.intersectObjects(balls.map(b=>b.userData.ball),false);return h.length?h[0].object.parent.parent:null;}
+let touchActive=false;
+dom.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){touchActive=false;return;}
+  setMouse(e.touches[0]);
+  const hit=!!(pick()||pickCoin());
+  touchActive=hit;
+  if(hit)e.preventDefault();
+},{passive:false});
+dom.addEventListener('touchmove',e=>{if(touchActive)e.preventDefault();},{passive:false});
+dom.addEventListener('touchend',()=>{touchActive=false;});
+dom.addEventListener('touchcancel',()=>{touchActive=false;});
+
 dom.addEventListener('pointerdown',e=>{
-  setMouse(e);dragging=true;moved=0;px=e.clientX;py=e.clientY;dom.setPointerCapture(e.pointerId);
-  const b=pick();
+  setMouse(e);moved=0;px=e.clientX;py=e.clientY;
+  const b=pick(),onCoin=!b&&pickCoin();
+  if(!b&&!onCoin){dragging=false;mode='none';return;}   // ignore background clicks/scrolls
+  dragging=true;dom.setPointerCapture(e.pointerId);
   if(b&&b===selected){mode='ball';const u=b.userData;u.wD=0;u.idle=0;sampX=0;sampY=0;lastMoveT=performance.now();} // holding stops the spin
-  else if(!b&&pickCoin()){mode='coin';coinT=performance.now();}   // grab the coin
-  else{mode='scene';ringS=0;ringLastDx=0;ringT=performance.now();}
+  else if(onCoin){mode='coin';coinT=performance.now();}   // grab the coin
+  else{mode='scene';ringS=0;ringLastDx=0;sceneIdle=0;ringT=performance.now();}
+  dom.style.cursor='grabbing';
 });
 dom.addEventListener('pointermove',e=>{
   setMouse(e);
@@ -359,47 +374,54 @@ dom.addEventListener('pointermove',e=>{
     const now=performance.now(),dtm=Math.max(.008,(now-lastMoveT)/1000);lastMoveT=now;
     sampY=sampY*.6+(dx*.012/dtm)*.4;sampX=sampX*.6+(dy*.012/dtm)*.4;
   }else if(mode==='coin'){
-    const now=performance.now(),dtm=Math.max(.008,(now-coinT)/1000);coinT=now;
+    coinT=performance.now();
     coinA+=dx*.012;
-  }else if(moved>6){
+  }else if(mode==='scene'&&moved>6){
     const now=performance.now(),dtm=Math.max(.008,(now-ringT)/1000);ringT=now;
     const da=dx*.008;balls.forEach(b=>b.userData.angle-=da);ringV=0;
     ringS=ringS*.6+(-da/dtm)*.4;if(dx)ringLastDx=dx;
-    rotX=clamp(rotX+dy*.004,-1.2,1.2);
+    rotX=clamp(rotX+dy*.004,-1.2,1.2);sceneIdle=0;
   }
   px=e.clientX;py=e.clientY;
 });
 dom.addEventListener('pointerup',e=>{
-  setMouse(e);dragging=false;
+  setMouse(e);
+  if(!dragging)return;
+  dragging=false;
   if(mode==='scene'&&moved>6){
     const age=performance.now()-ringT;
     if(ringLastDx)ringDir=ringLastDx>0?-1:1;   // keeps turning the way you last dragged
     if(age<250&&Math.abs(ringS)>.5)ringV=clamp(ringS*1.3,-6,6);   // hard flick: fast, eases back to normal over ~12s
     else ringV=ringDir*RING_BASE;
     if(ringV)ringDir=ringV>0?1:-1;
-  }else if(mode==='coin'){}
+    sceneIdle=0;
+  }else if(mode==='coin'){sceneIdle=0;}
   else if(mode==='ball'&&selected){
     const u=selected.userData,age=performance.now()-lastMoveT;
     if(moved>6&&age<250&&Math.hypot(sampX,sampY)>.5){
       u.w0Y=clamp(sampY*1.1,-26,26);u.w0X=clamp(sampX*1.1,-26,26);u.wAge=0;
       u.wD=clamp(Math.hypot(u.w0X,u.w0Y)/26*40,12,40);   // harder flick = longer spin, up to ~40 s
+    }else if(moved<=6){
+      settle(selected);selected=null;
     }else u.wD=0;
     u.idle=0;
   }else if(moved<=6){
     const b=pick();
     if(b&&b!==selected){settle(selected);selected=b;b.userData.wX=0;b.userData.wY=0;}   // fly to the front
-    else if(!b){settle(selected);selected=null;}                                          // fly back to its place in the ring
+    else if((b&&b===selected)||(!b&&pickCoin()&&selected)){settle(selected);selected=null;}
   }
+  mode='none';
 });
+dom.addEventListener('pointercancel',()=>{dragging=false;mode='none';});
 dom.addEventListener('pointerleave',()=>{mouse.set(9,9);});
-// zoom is locked: wheel, pinch and double-tap zoom are all blocked
-dom.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+// zoom is locked: pinch and ctrl-wheel zoom are blocked, normal page scrolling remains free
 ['gesturestart','gesturechange','gestureend'].forEach(n=>addEventListener(n,e=>e.preventDefault()));
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},{passive:false});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault();});
 
+function isMobileView(){try{return window.top.innerWidth<768;}catch(e){return wrap.clientWidth<480;}}
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);renderer2.setSize(w,h,false);camera.aspect=w/h;
-  camera.position.z=Math.max(17,17.2/camera.aspect);   // phones: scene fills the width, ~12% bigger   // one fixed distance that always fits the whole ring
+  camera.position.z=isMobileView()?Math.max(20.5,21.5/camera.aspect):Math.max(17,17.2/camera.aspect);   // slightly more compact on mobile, unchanged on desktop
   camera.lookAt(0,-.65,0);camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 
@@ -412,13 +434,23 @@ function frame(){
   root.rotation.set(rotX,rotY,0);          // the coin turns on its own; drag the background to look around
   if(!(dragging&&mode==='coin')){coinA+=(Math.round(coinA/TAU)*TAU-coinA)*Math.min(1,dt*4);}   // released: return to the front face
   coin.rotation.set(0,coinA,0);
-  if(!(dragging&&mode==='scene'))ringV+=(ringDir*RING_BASE-ringV)*(1-Math.exp(-dt/3.5));
+  if(!(dragging&&mode==='scene')){
+    ringV+=(ringDir*RING_BASE-ringV)*(1-Math.exp(-dt/3.5));
+    sceneIdle+=dt;
+    if(sceneIdle>0.9){
+      const rk=Math.min(1,dt*2.2);
+      rotX+=(BASE_ROT_X-rotX)*rk;
+      rotY+=(BASE_ROT_Y-rotY)*rk;
+    }
+  }
   root.updateMatrixWorld(true);
 
   const h=dragging?null:pick();
+  const overCoin=!dragging&&!h&&pickCoin();
   if(h!==hovered){hovered=h;
-    if(h&&h!==selected){tip.innerHTML='<b>'+h.userData.flag.n+'</b> · '+h.userData.flag.t;tip.style.opacity=1;dom.style.cursor='pointer';}
-    else{tip.style.opacity=0;dom.style.cursor=(h?'grab':'');}}
+    if(h&&h!==selected){tip.innerHTML='<b>'+h.userData.flag.n+'</b> · '+h.userData.flag.t;tip.style.opacity=1;}
+    else{tip.style.opacity=0;}}
+  if(!dragging){dom.style.cursor=(h&&h!==selected)?'pointer':(h===selected||overCoin?'grab':'default');}
   if(hovered&&hovered===selected)tip.style.opacity=0;
 
   camera.getWorldDirection(Wd);Wt.copy(camera.position).addScaledVector(Wd,7.5);
