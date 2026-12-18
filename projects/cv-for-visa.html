@@ -343,7 +343,7 @@ function setMouse(e){const r=dom.getBoundingClientRect();
 function pickCoin(){ray.setFromCamera(mouse,camera);return ray.intersectObjects(coinMeshes,false).length>0;}
 function pick(){ray.setFromCamera(mouse,camera);
   const h=ray.intersectObjects(balls.map(b=>b.userData.ball),false);return h.length?h[0].object.parent.parent:null;}
-let touchActive=false;
+let touchActive=false,bgTap=null;
 dom.addEventListener('touchstart',e=>{
   if(e.touches.length!==1){touchActive=false;return;}
   setMouse(e.touches[0]);
@@ -353,12 +353,17 @@ dom.addEventListener('touchstart',e=>{
 },{passive:false});
 dom.addEventListener('touchmove',e=>{if(touchActive)e.preventDefault();},{passive:false});
 dom.addEventListener('touchend',()=>{touchActive=false;});
-dom.addEventListener('touchcancel',()=>{touchActive=false;});
+dom.addEventListener('touchcancel',()=>{touchActive=false;bgTap=null;});
 
 dom.addEventListener('pointerdown',e=>{
   setMouse(e);moved=0;px=e.clientX;py=e.clientY;
   const b=pick(),onCoin=!b&&pickCoin();
-  if(!b&&!onCoin){dragging=false;mode='none';return;}   // ignore background clicks/scrolls
+  if(!b&&!onCoin){
+    dragging=false;mode='none';
+    if(selected)bgTap={x:e.clientX,y:e.clientY};   // allow clean click outside selected flag to dismiss it without blocking scroll
+    return;
+  }
+  bgTap=null;
   dragging=true;try{dom.setPointerCapture(e.pointerId);}catch(err){}
   if(b&&b===selected){mode='ball';const u=b.userData;u.wD=0;u.idle=0;sampX=0;sampY=0;lastMoveT=performance.now();} // holding stops the spin
   else if(onCoin){mode='coin';coinT=performance.now();}   // grab the coin
@@ -367,6 +372,7 @@ dom.addEventListener('pointerdown',e=>{
 });
 dom.addEventListener('pointermove',e=>{
   setMouse(e);
+  if(bgTap&&Math.hypot(e.clientX-bgTap.x,e.clientY-bgTap.y)>8)bgTap=null;
   if(!dragging)return;
   const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);
   if(mode==='ball'&&selected){
@@ -386,6 +392,12 @@ dom.addEventListener('pointermove',e=>{
 });
 dom.addEventListener('pointerup',e=>{
   setMouse(e);
+  if(bgTap){
+    const isTap=Math.hypot(e.clientX-bgTap.x,e.clientY-bgTap.y)<=8;
+    bgTap=null;
+    if(isTap&&selected){settle(selected);selected=null;}
+    return;
+  }
   if(!dragging)return;
   dragging=false;
   if(mode==='scene'&&moved>6){
@@ -395,31 +407,41 @@ dom.addEventListener('pointerup',e=>{
     else ringV=ringDir*RING_BASE;
     if(ringV)ringDir=ringV>0?1:-1;
     sceneIdle=0;
-  }else if(mode==='coin'){sceneIdle=0;}
-  else if(mode==='ball'&&selected){
+  }else if(mode==='coin'){
+    sceneIdle=0;
+    if(moved<=6&&selected){settle(selected);selected=null;}
+  }else if(mode==='ball'&&selected){
     const u=selected.userData,age=performance.now()-lastMoveT;
     if(moved>6&&age<250&&Math.hypot(sampX,sampY)>.5){
       u.w0Y=clamp(sampY*1.1,-26,26);u.w0X=clamp(sampX*1.1,-26,26);u.wAge=0;
       u.wD=clamp(Math.hypot(u.w0X,u.w0Y)/26*40,12,40);   // harder flick = longer spin, up to ~40 s
-    }else if(moved<=6){
-      settle(selected);selected=null;
     }else u.wD=0;
     u.idle=0;
   }else if(moved<=6){
     const b=pick();
-    if(b&&b!==selected){settle(selected);selected=b;b.userData.wX=0;b.userData.wY=0;}   // fly to the front
-    else if((b&&b===selected)||(!b&&pickCoin()&&selected)){settle(selected);selected=null;}
+    if(selected){settle(selected);selected=null;}   // clicking away from open flag sends it back
+    else if(b){settle(selected);selected=b;b.userData.wX=0;b.userData.wY=0;}   // fly to the front
   }
   mode='none';
 });
 function cancelInteraction(){
   if(dragging&&!ringV)ringV=(ringDir||1)*RING_BASE;
-  dragging=false;touchActive=false;mode='none';
+  dragging=false;touchActive=false;bgTap=null;mode='none';
 }
 dom.addEventListener('pointercancel',cancelInteraction);
 dom.addEventListener('lostpointercapture',cancelInteraction);
 addEventListener('blur',cancelInteraction);
-try{window.parent&&window.parent.addEventListener('scroll',()=>{if(!touchActive)cancelInteraction();},{passive:true});}catch(err){}
+try{
+  if(window.parent&&window.parent!==window){
+    window.parent.addEventListener('scroll',()=>{if(!touchActive)cancelInteraction();},{passive:true});
+    let pDown=null;
+    window.parent.document.addEventListener('pointerdown',pe=>{pDown={x:pe.clientX,y:pe.clientY};},{passive:true});
+    window.parent.document.addEventListener('pointerup',pe=>{
+      if(pDown&&selected&&Math.hypot(pe.clientX-pDown.x,pe.clientY-pDown.y)<=8){settle(selected);selected=null;}
+      pDown=null;
+    },{passive:true});
+  }
+}catch(err){}
 dom.addEventListener('pointerleave',()=>{mouse.set(9,9);});
 [renderer.domElement,renderer2.domElement].forEach(cv=>{
   cv.addEventListener('webglcontextlost',e=>e.preventDefault(),false);
