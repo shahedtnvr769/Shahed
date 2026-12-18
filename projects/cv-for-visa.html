@@ -292,8 +292,8 @@ function makeBall(f){
   const ball=new THREE.Mesh(ballGeo,mat);
   const holder=new THREE.Group();holder.add(ball);
   const spin=new THREE.Group();spin.add(holder);
-  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.75}));
-  halo.scale.set(1.75,1.75,1);spin.add(halo);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+  halo.visible=false;halo.scale.set(1.75,1.75,1);
   const lc=document.createElement('canvas');lc.width=1024;lc.height=256;const lx=lc.getContext('2d');
   const ltex=new THREE.CanvasTexture(lc);ltex.anisotropy=maxAniso;ltex.minFilter=THREE.LinearFilter;
   function drawLabel(){
@@ -500,7 +500,6 @@ function frame(){
     const lab=u.label.material;
     const want=u.sel>.05?0:1;   // ring names always shown; the open flag gets the big gold title instead
     lab.opacity+=(want-lab.opacity)*.12;
-    u.halo.material.opacity+=((isSel?1:.7)-u.halo.material.opacity)*.12;
   });
   // gold title under the open flag
   {const titleEl=document.getElementById('title'),txt=document.getElementById('titleTxt');
