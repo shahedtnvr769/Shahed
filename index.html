@@ -677,17 +677,18 @@
                                 class="font-body-lg text-[15px] sm:text-base md:text-lg text-on-surface-variant leading-relaxed">A comprehensive collection of European and Asian CV templates and official visa formats, thoughtfully organized by country and region. Each layout is structured to meet international embassy and employer standards, allowing you to effortlessly select, customize, and build a polished, visa-ready CV tailored to your exact career goals.</p>
                         </div>
 
-                        <!-- Counter -->
-                        <div class="flex items-center justify-end pt-3 sm:pt-4 border-t border-[#1f1726]/10 mt-4 sm:mt-5">
-                            <span id="showcase-counter" class="font-sans font-bold text-sm tracking-widest text-primary">1 / 1</span>
+                        <!-- Desktop Counter -->
+                        <div class="hidden lg:flex items-center justify-end pt-4 border-t border-[#1f1726]/10 mt-5">
+                            <span id="showcase-counter" class="showcase-counter font-sans font-bold text-sm tracking-widest text-primary">1 / 1</span>
                         </div>
 
-                        <!-- Mobile Arrows: Left & Right below 1 / 1 -->
-                        <div class="flex lg:hidden items-center justify-between pt-3">
+                        <!-- Mobile Controls: Left Arrow, 1 / 1 Counter Centered, Right Arrow -->
+                        <div class="flex lg:hidden items-center justify-between pt-4 border-t border-[#1f1726]/10 mt-5">
                             <button onclick="prevShowcase()" aria-label="Previous project"
                                 class="showcase-prev-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
                                 <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
                             </button>
+                            <span class="showcase-counter font-sans font-bold text-sm tracking-widest text-primary">1 / 1</span>
                             <button onclick="nextShowcase(true)" aria-label="Next project"
                                 class="showcase-next-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
                                 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
@@ -1372,7 +1373,9 @@
                         linkDividerEl.classList.add('hidden');
                     }
                 }
-                if (counterEl) counterEl.innerText = (currentIndex + 1) + ' / ' + PORTFOLIO_CONTENTS.length;
+                const counterText = (currentIndex + 1) + ' / ' + PORTFOLIO_CONTENTS.length;
+                document.querySelectorAll('.showcase-counter').forEach(el => { el.innerText = counterText; });
+                if (counterEl && !counterEl.classList.contains('showcase-counter')) counterEl.innerText = counterText;
                 if (detailsEl) detailsEl.style.opacity = '1';
                 lastRenderedProjectId = item.id;
             };
