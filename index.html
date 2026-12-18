@@ -133,7 +133,7 @@
             inset: -12%;
             width: 124%;
             height: 124%;
-            filter: blur(85px) saturate(1.06);
+            filter: blur(74px) saturate(1.08);
             opacity: 0.78;
             will-change: transform;
         }
@@ -479,86 +479,89 @@
     <header
         class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center pt-28 pb-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center"
         id="home">
-        <!-- Floating Logos Container -->
-        <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-            <!-- Facebook Logo (Left Upper) -->
-            <a href="https://www.facebook.com/share/1BikVQhiuC/" target="_blank" rel="noopener noreferrer" id="hero-social-facebook"
-                class="absolute top-[20%] left-[8%] md:left-[15%] pointer-events-auto floating-logo-container animate-float-1 text-[#2c2138] opacity-40 hover:text-[#1877F2] hover:drop-shadow-[0_0_15px_rgba(24,119,242,0.45)]">
-                <svg viewBox="0 0 24 24" class="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300"
-                    fill="currentColor">
-                    <path
-                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                </svg>
-            </a>
+        <div class="flex flex-col items-center w-full max-w-3xl z-10">
+            <!-- Portrait + Floating Logos Wrapper (mobile icons stay tightly beside portrait; desktop icons span full hero) -->
+            <div class="relative w-full flex justify-center md:static">
+                <!-- Floating Logos Container -->
+                <div class="absolute inset-0 pointer-events-none z-20 md:z-0 overflow-visible md:overflow-hidden">
+                    <!-- Facebook Logo (Left Upper) -->
+                    <a href="https://www.facebook.com/share/1BikVQhiuC/" target="_blank" rel="noopener noreferrer" id="hero-social-facebook"
+                        class="absolute top-[6%] left-[6%] md:top-[20%] md:left-[15%] pointer-events-auto floating-logo-container animate-float-1 text-[#2c2138] opacity-40 hover:text-[#1877F2] hover:drop-shadow-[0_0_15px_rgba(24,119,242,0.45)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 md:w-12 md:h-12 transition-colors duration-300"
+                            fill="currentColor">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
 
-            <!-- LinkedIn Logo (Right Upper) -->
-            <a href="https://www.linkedin.com/in/shahed-hasan-tanvir-a1750a26b/" target="_blank" rel="noopener noreferrer" id="hero-social-linkedin"
-                class="absolute top-[22%] right-[8%] md:right-[15%] pointer-events-auto floating-logo-container animate-float-2 text-[#2c2138] opacity-40 hover:text-[#0A66C2] hover:drop-shadow-[0_0_15px_rgba(10,102,194,0.45)]">
-                <svg viewBox="0 0 24 24" class="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300"
-                    fill="currentColor">
-                    <path
-                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
-            </a>
+                    <!-- LinkedIn Logo (Right Upper) -->
+                    <a href="https://www.linkedin.com/in/shahed-hasan-tanvir-a1750a26b/" target="_blank" rel="noopener noreferrer" id="hero-social-linkedin"
+                        class="absolute top-[6%] right-[6%] md:top-[22%] md:right-[15%] pointer-events-auto floating-logo-container animate-float-2 text-[#2c2138] opacity-40 hover:text-[#0A66C2] hover:drop-shadow-[0_0_15px_rgba(10,102,194,0.45)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 md:w-12 md:h-12 transition-colors duration-300"
+                            fill="currentColor">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                    </a>
 
-            <!-- X / Twitter Logo (Left Middle) -->
-            <a href="https://x.com/mdshahedtnvr69" target="_blank" rel="noopener noreferrer" id="hero-social-x"
-                class="absolute top-[48%] left-[5%] md:left-[10%] pointer-events-auto floating-logo-container animate-float-3 text-[#2c2138] opacity-40 hover:text-black hover:drop-shadow-[0_0_15px_rgba(0,0,0,0.3)]">
-                <svg viewBox="0 0 24 24" class="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300"
-                    fill="currentColor">
-                    <path
-                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-            </a>
+                    <!-- Telegram Logo (Mobile: Middle Left below Facebook | Desktop: Lower Left) -->
+                    <a href="https://t.me/shahedtnvr15" target="_blank" rel="noopener noreferrer" id="hero-social-telegram"
+                        class="absolute top-[42%] left-[3%] md:top-auto md:bottom-[20%] md:left-[15%] pointer-events-auto floating-logo-container animate-float-5 text-[#2c2138] opacity-40 hover:text-[#24A1DE] hover:drop-shadow-[0_0_15px_rgba(36,161,222,0.45)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 md:w-12 md:h-12 transition-colors duration-300"
+                            fill="currentColor">
+                            <path
+                                d="M11.944 0C5.344 0 0 5.344 0 12s5.344 12 12 12 12-5.344 12-12S18.544 0 11.944 0zm5.556 8.361l-1.894 8.928c-.144.639-.522.797-1.056.497l-2.883-2.122-1.392 1.339c-.153.153-.283.283-.583.283l.206-2.928 5.333-4.819c.231-.206-.05-.319-.358-.114l-6.594 4.147-2.839-.889c-.617-.194-.631-.617.131-.914l11.089-4.278c.514-.194.964.114.747.889z" />
+                        </svg>
+                    </a>
 
-            <!-- Discord Logo (Right Middle) -->
-            <a href="https://discord.gg/9GbXqXCZ" target="_blank" rel="noopener noreferrer" id="hero-social-discord"
-                class="absolute top-[46%] right-[5%] md:right-[10%] pointer-events-auto floating-logo-container animate-float-4 text-[#2c2138] opacity-40 hover:text-[#5865F2] hover:drop-shadow-[0_0_15px_rgba(88,101,242,0.45)]">
-                <svg viewBox="0 0 24 24" class="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300"
-                    fill="currentColor">
-                    <path
-                        d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.094 13.094 0 0 1-1.873-.894.077.077 0 0 1-.008-.128c.126-.093.252-.19.372-.287a.075.075 0 0 1 .077-.011c3.92 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.009c.12.099.246.195.373.289a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.156-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.156 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.156-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.156 2.418z" />
-                </svg>
-            </a>
+                    <!-- Discord Logo (Right Middle) -->
+                    <a href="https://discord.gg/9GbXqXCZ" target="_blank" rel="noopener noreferrer" id="hero-social-discord"
+                        class="absolute top-[42%] right-[3%] md:top-[46%] md:right-[10%] pointer-events-auto floating-logo-container animate-float-4 text-[#2c2138] opacity-40 hover:text-[#5865F2] hover:drop-shadow-[0_0_15px_rgba(88,101,242,0.45)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 md:w-12 md:h-12 transition-colors duration-300"
+                            fill="currentColor">
+                            <path
+                                d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.094 13.094 0 0 1-1.873-.894.077.077 0 0 1-.008-.128c.126-.093.252-.19.372-.287a.075.075 0 0 1 .077-.011c3.92 1.793 8.18 1.793 12.061 0a.073.073 0 0 1 .078.009c.12.099.246.195.373.289a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.156-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.156 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.156-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.156 2.418z" />
+                        </svg>
+                    </a>
 
-            <!-- Telegram Logo (Left Lower) -->
-            <a href="https://t.me/shahedtnvr15" target="_blank" rel="noopener noreferrer" id="hero-social-telegram"
-                class="absolute bottom-[20%] left-[8%] md:left-[15%] pointer-events-auto floating-logo-container animate-float-5 text-[#2c2138] opacity-40 hover:text-[#24A1DE] hover:drop-shadow-[0_0_15px_rgba(36,161,222,0.45)]">
-                <svg viewBox="0 0 24 24" class="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300"
-                    fill="currentColor">
-                    <path
-                        d="M11.944 0C5.344 0 0 5.344 0 12s5.344 12 12 12 12-5.344 12-12S18.544 0 11.944 0zm5.556 8.361l-1.894 8.928c-.144.639-.522.797-1.056.497l-2.883-2.122-1.392 1.339c-.153.153-.283.283-.583.283l.206-2.928 5.333-4.819c.231-.206-.05-.319-.358-.114l-6.594 4.147-2.839-.889c-.617-.194-.631-.617.131-.914l11.089-4.278c.514-.194.964.114.747.889z" />
-                </svg>
-            </a>
+                    <!-- X / Twitter Logo (Mobile: Lower Left beside portrait | Desktop: Middle Left) -->
+                    <a href="https://x.com/mdshahedtnvr69" target="_blank" rel="noopener noreferrer" id="hero-social-x"
+                        class="absolute bottom-[4%] left-[7%] md:bottom-auto md:top-[48%] md:left-[10%] pointer-events-auto floating-logo-container animate-float-3 text-[#2c2138] opacity-40 hover:text-black hover:drop-shadow-[0_0_15px_rgba(0,0,0,0.3)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 md:w-12 md:h-12 transition-colors duration-300"
+                            fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
 
-            <!-- WhatsApp Logo (Right Lower) -->
-            <a href="https://wa.me/8801839079238" target="_blank" rel="noopener noreferrer" id="hero-social-whatsapp"
-                class="absolute bottom-[22%] right-[8%] md:right-[15%] pointer-events-auto floating-logo-container animate-float-6 text-[#2c2138] opacity-40 hover:text-[#25D366] hover:drop-shadow-[0_0_15px_rgba(37,211,102,0.45)]">
-                <svg viewBox="0 0 24 24" class="w-10 h-10 md:w-12 md:h-12 transition-colors duration-300"
-                    fill="currentColor">
-                    <path
-                        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.855.001-2.63-1.02-5.101-2.877-6.958C16.602 1.934 14.135.916 11.51.915c-5.44 0-9.863 4.418-9.866 9.852 0 1.637.43 3.235 1.243 4.646L1.879 20.14l4.768-1.251zM16.71 14.3c-.284-.143-1.682-.83-1.947-.926-.264-.097-.456-.144-.648.143-.19.288-.741.926-.909 1.116-.168.19-.336.213-.62.069-.282-.143-1.194-.44-2.274-1.402-.84-.75-1.408-1.677-1.573-1.963-.165-.285-.018-.439.124-.581.128-.127.284-.33.426-.496.143-.165.19-.283.285-.472.095-.188.047-.354-.024-.497-.071-.142-.648-1.562-.888-2.14-.233-.562-.47-.485-.648-.495-.167-.008-.36-.01-.552-.01-.192 0-.504.072-.768.36-.264.288-1.008.986-1.008 2.405 0 1.42 1.032 2.788 1.176 2.98.144.192 2.03 3.1 4.919 4.347.686.297 1.223.474 1.64.607.69.22 1.318.19 1.815.115.553-.083 1.682-.688 1.917-1.353.235-.665.235-1.233.165-1.353-.07-.12-.264-.192-.548-.335z" />
-                </svg>
-            </a>
-        </div>
+                    <!-- WhatsApp Logo (Mobile: Lower Right beside portrait | Desktop: Lower Right) -->
+                    <a href="https://wa.me/8801839079238" target="_blank" rel="noopener noreferrer" id="hero-social-whatsapp"
+                        class="absolute bottom-[4%] right-[7%] md:bottom-[22%] md:right-[15%] pointer-events-auto floating-logo-container animate-float-6 text-[#2c2138] opacity-40 hover:text-[#25D366] hover:drop-shadow-[0_0_15px_rgba(37,211,102,0.45)]">
+                        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 md:w-12 md:h-12 transition-colors duration-300"
+                            fill="currentColor">
+                            <path
+                                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.855.001-2.63-1.02-5.101-2.877-6.958C16.602 1.934 14.135.916 11.51.915c-5.44 0-9.863 4.418-9.866 9.852 0 1.637.43 3.235 1.243 4.646L1.879 20.14l4.768-1.251zM16.71 14.3c-.284-.143-1.682-.83-1.947-.926-.264-.097-.456-.144-.648.143-.19.288-.741.926-.909 1.116-.168.19-.336.213-.62.069-.282-.143-1.194-.44-2.274-1.402-.84-.75-1.408-1.677-1.573-1.963-.165-.285-.018-.439.124-.581.128-.127.284-.33.426-.496.143-.165.19-.283.285-.472.095-.188.047-.354-.024-.497-.071-.142-.648-1.562-.888-2.14-.233-.562-.47-.485-.648-.495-.167-.008-.36-.01-.552-.01-.192 0-.504.072-.768.36-.264.288-1.008.986-1.008 2.405 0 1.42 1.032 2.788 1.176 2.98.144.192 2.03 3.1 4.919 4.347.686.297 1.223.474 1.64.607.69.22 1.318.19 1.815.115.553-.083 1.682-.688 1.917-1.353.235-.665.235-1.233.165-1.353-.07-.12-.264-.192-.548-.335z" />
+                        </svg>
+                    </a>
+                </div>
 
-        <div class="flex flex-col items-center max-w-3xl z-10">
-            <!-- Image on top -->
-            <div
-                class="relative w-[190px] h-[250px] md:w-[300px] md:h-[380px] rounded-lg overflow-hidden border border-[#1f1726]/15 shadow-[0_20px_50px_rgba(40,25,55,0.16)] bg-white/40 transition-transform duration-700 hover:scale-[1.02]">
-                <img id="hero-portrait" alt="Md. Shahed Portrait"
-                    class="w-full h-full object-cover transition-all duration-1000 ease-in-out" src="profile.jpg">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#1f1726]/15 to-transparent"></div>
+                <!-- Image on top -->
+                <div
+                    class="relative w-[155px] h-[200px] md:w-[300px] md:h-[380px] rounded-lg overflow-hidden border border-[#1f1726]/15 shadow-[0_20px_50px_rgba(40,25,55,0.16)] bg-white/40 transition-transform duration-700 hover:scale-[1.02]">
+                    <img id="hero-portrait" alt="Md. Shahed Portrait"
+                        class="w-full h-full object-cover transition-all duration-1000 ease-in-out" src="profile.jpg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1f1726]/15 to-transparent"></div>
+                </div>
             </div>
 
             <!-- Greeting, Name (centered between greeting & scroll), and Scroll indicator -->
-            <div class="mt-7 flex flex-col items-center">
-                <p class="font-calligraphic font-semibold text-4xl sm:text-5xl md:text-[52px] text-primary tracking-wide leading-snug">Assalamu Alaikum,</p>
+            <div class="mt-3 md:mt-5 flex flex-col items-center">
+                <p class="font-calligraphic font-semibold text-[21px] sm:text-3xl md:text-[42px] text-primary tracking-wide leading-snug">Assalamu Alaikum,</p>
                 <h1 id="hero-title"
-                    class="mt-7 md:mt-9 font-display-lg text-4xl sm:text-5xl md:text-6xl text-on-surface tracking-tight font-semibold leading-tight">
+                    class="mt-6 md:mt-8 font-display-lg text-4xl sm:text-5xl md:text-6xl text-on-surface tracking-tight font-semibold leading-tight">
                     I'M SHAHED</h1>
                 <div
-                    class="mt-7 md:mt-9 flex flex-col items-center animate-pulse opacity-60">
+                    class="mt-6 md:mt-8 flex flex-col items-center animate-pulse opacity-60">
                     <span class="font-label-caps text-label-caps text-on-surface-variant mb-2">SCROLL</span>
                     <div class="w-[1px] h-10 bg-on-surface-variant"></div>
                 </div>
@@ -938,22 +941,23 @@
             };
 
             // Light, softly muted pastel palette extracted from the uploaded mixed-color image
+            // Each color gently glides from one side to the other across the soft light backdrop
             const blobs = [
-                // Left warm coral-peach & soft terracotta rose
-                { bx: 0.10, by: 0.18, r: 0.44, color: [242, 168, 146], alpha: 0.75, speedX: 0.18, speedY: 0.14, phase: 0.2, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.14, by: 0.74, r: 0.42, color: [232, 152, 144], alpha: 0.65, speedX: 0.15, speedY: 0.19, phase: 1.5, ox: 0, oy: 0, vx: 0, vy: 0 },
+                // Left-to-right warm coral-peach & soft terracotta rose
+                { bx: 0.25, by: 0.22, r: 0.42, color: [242, 168, 146], alpha: 0.75, speedX: 0.28, speedY: 0.19, ampX: 0.34, ampY: 0.18, phase: 0.2, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.28, by: 0.74, r: 0.40, color: [232, 152, 144], alpha: 0.66, speedX: 0.24, speedY: 0.22, ampX: 0.30, ampY: 0.16, phase: 1.9, ox: 0, oy: 0, vx: 0, vy: 0 },
                 // Warm butter-cream & soft sand-gold waves
-                { bx: 0.22, by: 0.46, r: 0.38, color: [253, 236, 204], alpha: 0.88, speedX: 0.21, speedY: 0.16, phase: 2.7, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.48, by: 0.64, r: 0.40, color: [238, 208, 156], alpha: 0.72, speedX: 0.17, speedY: 0.22, phase: 3.4, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.68, by: 0.22, r: 0.34, color: [246, 224, 182], alpha: 0.66, speedX: 0.20, speedY: 0.15, phase: 4.1, ox: 0, oy: 0, vx: 0, vy: 0 },
-                // Center sage-eucalyptus teal mist
-                { bx: 0.48, by: 0.24, r: 0.38, color: [142, 174, 168], alpha: 0.64, speedX: 0.14, speedY: 0.20, phase: 0.9, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.60, by: 0.78, r: 0.38, color: [132, 162, 164], alpha: 0.60, speedX: 0.19, speedY: 0.13, phase: 2.1, ox: 0, oy: 0, vx: 0, vy: 0 },
-                // Right slate-indigo, periwinkle & orchid-lavender pink
-                { bx: 0.88, by: 0.18, r: 0.42, color: [136, 144, 196], alpha: 0.68, speedX: 0.16, speedY: 0.18, phase: 5.0, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.78, by: 0.84, r: 0.42, color: [152, 154, 206], alpha: 0.65, speedX: 0.22, speedY: 0.15, phase: 3.8, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.84, by: 0.52, r: 0.40, color: [232, 186, 226], alpha: 0.74, speedX: 0.18, speedY: 0.21, phase: 1.1, ox: 0, oy: 0, vx: 0, vy: 0 },
-                { bx: 0.92, by: 0.68, r: 0.34, color: [244, 218, 238], alpha: 0.82, speedX: 0.16, speedY: 0.17, phase: 4.7, ox: 0, oy: 0, vx: 0, vy: 0 }
+                { bx: 0.40, by: 0.46, r: 0.36, color: [253, 236, 204], alpha: 0.86, speedX: 0.32, speedY: 0.21, ampX: 0.32, ampY: 0.20, phase: 2.7, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.54, by: 0.64, r: 0.38, color: [238, 208, 156], alpha: 0.72, speedX: 0.26, speedY: 0.25, ampX: 0.28, ampY: 0.18, phase: 4.0, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.62, by: 0.26, r: 0.34, color: [246, 224, 182], alpha: 0.68, speedX: 0.30, speedY: 0.18, ampX: 0.28, ampY: 0.16, phase: 5.1, ox: 0, oy: 0, vx: 0, vy: 0 },
+                // Center sage-eucalyptus teal mist gliding across
+                { bx: 0.50, by: 0.28, r: 0.36, color: [142, 174, 168], alpha: 0.64, speedX: 0.23, speedY: 0.24, ampX: 0.34, ampY: 0.20, phase: 1.1, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.56, by: 0.76, r: 0.36, color: [132, 162, 164], alpha: 0.60, speedX: 0.29, speedY: 0.17, ampX: 0.32, ampY: 0.15, phase: 3.3, ox: 0, oy: 0, vx: 0, vy: 0 },
+                // Right-to-left slate-indigo, periwinkle & orchid-lavender pink
+                { bx: 0.74, by: 0.22, r: 0.40, color: [136, 144, 196], alpha: 0.68, speedX: 0.25, speedY: 0.22, ampX: 0.34, ampY: 0.18, phase: 4.6, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.70, by: 0.80, r: 0.40, color: [152, 154, 206], alpha: 0.65, speedX: 0.31, speedY: 0.19, ampX: 0.30, ampY: 0.16, phase: 0.8, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.72, by: 0.50, r: 0.38, color: [232, 186, 226], alpha: 0.74, speedX: 0.27, speedY: 0.23, ampX: 0.34, ampY: 0.22, phase: 2.3, ox: 0, oy: 0, vx: 0, vy: 0 },
+                { bx: 0.78, by: 0.64, r: 0.34, color: [244, 218, 238], alpha: 0.80, speedX: 0.24, speedY: 0.20, ampX: 0.28, ampY: 0.18, phase: 5.5, ox: 0, oy: 0, vx: 0, vy: 0 }
             ];
 
             function resize() {
@@ -982,7 +986,7 @@
             resize();
 
             function drawFrame(now) {
-                const t = now * 0.00055;
+                const t = now * 0.001;
                 // Smoothly follow pointer
                 pointer.x += (pointer.targetX - pointer.x) * 0.08;
                 pointer.y += (pointer.targetY - pointer.y) * 0.08;
@@ -999,9 +1003,9 @@
                 for (let i = 0; i < blobs.length; i++) {
                     const b = blobs[i];
 
-                    // Gentle idle organic wave drift
-                    const driftX = prefersReducedMotion ? 0 : Math.sin(t * b.speedX * 3.0 + b.phase) * 0.045;
-                    const driftY = prefersReducedMotion ? 0 : Math.cos(t * b.speedY * 3.0 + b.phase * 1.3) * 0.045;
+                    // Smooth side-to-side & cross-flow ambient movement of colors
+                    const driftX = prefersReducedMotion ? 0 : Math.sin(t * b.speedX + b.phase) * b.ampX;
+                    const driftY = prefersReducedMotion ? 0 : Math.cos(t * b.speedY + b.phase * 1.3) * b.ampY;
 
                     let nx = b.bx + driftX;
                     let ny = b.by + driftY;
