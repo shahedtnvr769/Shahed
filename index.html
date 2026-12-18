@@ -7,7 +7,7 @@
     <title>MD SHAHED</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&amp;family=DM+Sans:opsz,wght@9..40,400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
         rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
@@ -80,15 +80,15 @@
                         "unit": "8px"
                     },
                     fontFamily: {
-                        "headline-md": ["Playfair Display"],
-                        "headline-lg": ["Playfair Display"],
-                        "body-lg": ["DM Sans"],
-                        "body-md": ["DM Sans"],
-                        "label-caps": ["DM Sans"],
-                        "quote": ["Playfair Display"],
-                        "headline-lg-mobile": ["Playfair Display"],
-                        "display-lg": ["Playfair Display"],
-                        "handwritten": ["Caveat", "cursive"]
+                        "headline-md": ["Fraunces", "Georgia", "serif"],
+                        "headline-lg": ["Fraunces", "Georgia", "serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-caps": ["Plus Jakarta Sans", "sans-serif"],
+                        "quote": ["Fraunces", "Georgia", "serif"],
+                        "headline-lg-mobile": ["Fraunces", "Georgia", "serif"],
+                        "display-lg": ["Fraunces", "Georgia", "serif"],
+                        "handwritten": ["Dancing Script", "cursive"]
                     },
                     fontSize: {
                         "headline-md": ["32px", { "lineHeight": "42px", "fontWeight": "500" }],
@@ -145,8 +145,20 @@
             pointer-events: none;
         }
 
+        #bg-dot-matrix {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
         .font-handwritten {
-            font-family: 'Caveat', cursive, sans-serif;
+            font-family: 'Dancing Script', cursive, sans-serif;
+        }
+
+        .font-calligraphic {
+            font-family: 'Dancing Script', cursive;
         }
 
         .glass-panel {
@@ -332,10 +344,11 @@
 </head>
 
 <body class="antialiased font-body-md text-on-background selection:bg-primary selection:text-on-primary">
-    <!-- Full-Page Softly Blurred Interactive Color-Mix Background -->
+    <!-- Full-Page Softly Blurred Interactive Color-Mix Background + Dark Dot Matrix -->
     <div class="fluid-bg-wrap" aria-hidden="true">
         <canvas id="bg-fluid-mesh"></canvas>
         <div class="fluid-soft-veil"></div>
+        <canvas id="bg-dot-matrix"></canvas>
     </div>
 
     <!-- TopNavBar -->
@@ -464,7 +477,7 @@
     </script>
     <!-- Hero Section -->
     <header
-        class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center pt-32 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center"
+        class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center pt-28 pb-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center"
         id="home">
         <!-- Floating Logos Container -->
         <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -529,27 +542,27 @@
             </a>
         </div>
 
-        <div class="flex flex-col items-center space-y-8 max-w-3xl z-10">
+        <div class="flex flex-col items-center max-w-3xl z-10">
             <!-- Image on top -->
             <div
-                class="relative w-[190px] h-[250px] md:w-[300px] md:h-[400px] rounded-lg overflow-hidden border border-[#1f1726]/15 shadow-[0_20px_50px_rgba(40,25,55,0.16)] bg-white/40 transition-transform duration-700 hover:scale-[1.02]">
+                class="relative w-[190px] h-[250px] md:w-[300px] md:h-[380px] rounded-lg overflow-hidden border border-[#1f1726]/15 shadow-[0_20px_50px_rgba(40,25,55,0.16)] bg-white/40 transition-transform duration-700 hover:scale-[1.02]">
                 <img id="hero-portrait" alt="Md. Shahed Portrait"
                     class="w-full h-full object-cover transition-all duration-1000 ease-in-out" src="profile.jpg">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#1f1726]/15 to-transparent"></div>
             </div>
 
-            <!-- Text details below the image -->
-            <div class="space-y-3">
-                <p class="font-handwritten text-4xl md:text-5xl text-primary opacity-95">Hi,</p>
+            <!-- Greeting, Name (centered between greeting & scroll), and Scroll indicator -->
+            <div class="mt-7 flex flex-col items-center">
+                <p class="font-calligraphic font-semibold text-4xl sm:text-5xl md:text-[52px] text-primary tracking-wide leading-snug">Assalamu Alaikum,</p>
                 <h1 id="hero-title"
-                    class="font-display-lg text-headline-lg md:text-display-lg text-on-surface tracking-tight leading-tight">
+                    class="mt-7 md:mt-9 font-display-lg text-4xl sm:text-5xl md:text-6xl text-on-surface tracking-tight font-semibold leading-tight">
                     I'M SHAHED</h1>
+                <div
+                    class="mt-7 md:mt-9 flex flex-col items-center animate-pulse opacity-60">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant mb-2">SCROLL</span>
+                    <div class="w-[1px] h-10 bg-on-surface-variant"></div>
+                </div>
             </div>
-        </div>
-        <div
-            class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center animate-pulse opacity-60 z-10">
-            <span class="font-label-caps text-label-caps text-on-surface-variant mb-2">SCROLL</span>
-            <div class="w-[1px] h-10 bg-on-surface-variant"></div>
         </div>
     </header>
     <main class="relative z-10">
@@ -1056,6 +1069,158 @@
             requestAnimationFrame(drawFrame);
         })();
 
+        // Crisp Dark Dot-Matrix Overlay with Interactive Hover Ripple
+        (function initDarkDotMatrix() {
+            const canvas = document.getElementById('bg-dot-matrix');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            const spacing = 22;
+            const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const mouse = {
+                x: -9999,
+                y: -9999,
+                tx: -9999,
+                ty: -9999,
+                active: false,
+                strength: 0
+            };
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('pointermove', (e) => {
+                mouse.tx = e.clientX;
+                mouse.ty = e.clientY;
+                if (!mouse.active) {
+                    mouse.x = e.clientX;
+                    mouse.y = e.clientY;
+                }
+                mouse.active = true;
+            }, { passive: true });
+            window.addEventListener('pointerleave', () => {
+                mouse.active = false;
+            });
+
+            resize();
+
+            function drawDots(now) {
+                const t = now * 0.001;
+                ctx.clearRect(0, 0, width, height);
+
+                // Smooth cursor trailing & fade-in/out
+                if (mouse.active) {
+                    mouse.x += (mouse.tx - mouse.x) * 0.16;
+                    mouse.y += (mouse.ty - mouse.y) * 0.16;
+                    mouse.strength += (1 - mouse.strength) * 0.12;
+                } else {
+                    mouse.strength += (0 - mouse.strength) * 0.08;
+                }
+
+                // Ambient subtle dark dot cluster spots (echoing the screenshot's focal clusters)
+                const spots = [
+                    {
+                        x: width * (0.76 + Math.sin(t * 0.25) * 0.06),
+                        y: height * (0.48 + Math.cos(t * 0.20) * 0.10),
+                        r: Math.max(width, height) * 0.16
+                    },
+                    {
+                        x: width * (0.24 + Math.cos(t * 0.19) * 0.07),
+                        y: height * (0.30 + Math.sin(t * 0.23) * 0.08),
+                        r: Math.max(width, height) * 0.14
+                    }
+                ];
+
+                const cols = Math.ceil(width / spacing) + 1;
+                const rows = Math.ceil(height / spacing) + 1;
+                const offsetX = (width % spacing) * 0.5;
+                const offsetY = (height % spacing) * 0.5;
+                const hoverRadius = 145;
+
+                for (let row = 0; row < rows; row++) {
+                    const baseY = offsetY + row * spacing;
+                    for (let col = 0; col < cols; col++) {
+                        const baseX = offsetX + col * spacing;
+                        let drawX = baseX;
+                        let drawY = baseY;
+
+                        const hash = Math.sin(col * 12.9898 + row * 78.233) * 43758.5453;
+                        const phase = (hash - Math.floor(hash)) * Math.PI * 2;
+                        const pulse = prefersReducedMotion ? 0.5 : (0.5 + 0.5 * Math.sin(t * 1.4 + phase));
+
+                        let alpha = 0.13 + pulse * 0.05;
+                        let radius = 1.12;
+                        let r = 24, g = 18, b = 30;
+
+                        // Ambient soft cluster emphasis
+                        for (let s = 0; s < spots.length; s++) {
+                            const sp = spots[s];
+                            const dx = baseX - sp.x;
+                            const dy = baseY - sp.y;
+                            const distSq = dx * dx + dy * dy;
+                            if (distSq < sp.r * sp.r) {
+                                const falloff = 1 - Math.sqrt(distSq) / sp.r;
+                                const glow = falloff * falloff;
+                                alpha += glow * 0.16;
+                                radius += glow * 0.35;
+                            }
+                        }
+
+                        // Interactive mouse ripple: dots swell, darken, and gently part away from cursor
+                        if (mouse.strength > 0.01 && !prefersReducedMotion) {
+                            const mdx = baseX - mouse.x;
+                            const mdy = baseY - mouse.y;
+                            const mDistSq = mdx * mdx + mdy * mdy;
+                            if (mDistSq < hoverRadius * hoverRadius) {
+                                const mDist = Math.sqrt(mDistSq);
+                                const falloff = 1 - mDist / hoverRadius;
+                                const smooth = falloff * falloff * mouse.strength;
+
+                                // Magnetic outward ripple push
+                                if (mDist > 0.5) {
+                                    const push = Math.sin(falloff * Math.PI) * 5.2 * mouse.strength;
+                                    drawX += (mdx / mDist) * push;
+                                    drawY += (mdy / mDist) * push;
+                                }
+
+                                radius += smooth * 1.45;
+                                alpha += smooth * 0.52;
+                                // Subtle warm espresso-gold tint right at the center of the cursor
+                                r = Math.round(r + (48 - r) * smooth);
+                                g = Math.round(g + (30 - g) * smooth);
+                                b = Math.round(b + (22 - b) * smooth);
+                            }
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(0.75, alpha).toFixed(3)})`;
+                        ctx.fill();
+                    }
+                }
+
+                if (!prefersReducedMotion) {
+                    requestAnimationFrame(drawDots);
+                }
+            }
+
+            requestAnimationFrame(drawDots);
+        })();
+
         // Simple reading progress bar
         window.addEventListener('scroll', () => {
             const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
@@ -1103,7 +1268,7 @@
             offlineSkills: "HOTEL MANAGEMENT, HOSPITALITY SERVICES, AGRICULTURAL KNOWLEDGE, AGRI-TECH / FARM MANAGEMENT, OPERATIONS MANAGEMENT",
             heroImageUrl: "profile.jpg",
             heroTitleColor: "#1f1726",
-            heroTitleFont: "Playfair Display"
+            heroTitleFont: "'Fraunces', Georgia, serif"
         };
 
         let currentIndex = 0;
