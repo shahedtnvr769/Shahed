@@ -108,21 +108,27 @@
         html {
             scroll-behavior: smooth;
             background-color: #f5eef2;
+            overscroll-behavior-y: none;
+            overflow-x: clip;
         }
 
         body {
             background: linear-gradient(135deg, #f8ebe6 0%, #f5efe6 32%, #e9eceb 65%, #efe6f2 100%);
-            background-attachment: fixed;
             color: #1f1726;
             scroll-behavior: smooth;
             position: relative;
-            overflow-x: hidden;
+            overflow-x: clip;
+            overscroll-behavior-y: none;
+            min-height: 100vh;
         }
 
         /* Softly Diffused Interactive Mixed-Color Fluid Mesh Backdrop */
         .fluid-bg-wrap {
             position: fixed;
-            inset: 0;
+            top: -80px;
+            right: -20px;
+            bottom: -180px;
+            left: -20px;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
@@ -355,7 +361,7 @@
     <nav
         class="fixed top-0 w-full z-50 bg-white/45 backdrop-blur-xl border-b border-[#1f1726]/10 transition-all duration-500 ease-in-out hidden md:block">
         <div class="flex justify-between items-center px-12 py-6 w-full max-w-none">
-            <a id="header-brand-logo" class="font-display-lg text-headline-md text-primary tracking-[0.2em] uppercase"
+            <a id="header-brand-logo" class="brand-logo font-display-lg text-headline-md text-primary tracking-[0.2em] uppercase"
                 href="#">MD.Shahed</a>
             <div class="flex space-x-8 ml-auto">
                 <a class="text-primary border-b border-primary/50 pb-1 font-label-caps text-label-caps hover:text-primary transition-colors duration-700 ease-in-out uppercase"
@@ -372,7 +378,7 @@
     <!-- Mobile Nav -->
     <nav id="mobile-nav-bar"
         class="fixed top-0 w-full z-50 bg-white/55 backdrop-blur-xl border-b border-[#1f1726]/10 md:hidden flex justify-between items-center px-margin-mobile py-3.5">
-        <a class="font-display-lg text-xl sm:text-2xl text-primary tracking-[0.14em] uppercase" href="#">MD
+        <a class="brand-logo font-display-lg text-xl sm:text-2xl text-primary tracking-[0.14em] uppercase" href="#">MD
             SHAHED</a>
         <button id="mobile-menu-btn" aria-label="Open menu" class="text-primary p-1 rounded focus:outline-none">
             <span id="mobile-menu-icon" class="material-symbols-outlined text-[26px]">menu</span>
@@ -609,9 +615,9 @@
         </section>
 
         <!-- Selected Works (Split Layout) -->
-        <section class="py-16 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-[#1f1726]/10"
+        <section class="py-12 md:py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-[#1f1726]/10"
             id="works">
-            <div class="flex items-center justify-between mb-4 md:mb-6 border-b border-[#1f1726]/10 pb-4 md:pb-6">
+            <div class="flex items-center justify-between mb-1 md:mb-4 border-b border-[#1f1726]/10 pb-3 md:pb-6">
                 <h2 class="font-headline-lg text-2xl sm:text-3xl md:text-headline-lg text-on-surface">My Project</h2>
             </div>
 
@@ -623,11 +629,11 @@
                 </button>
 
                 <!-- Center 12-Column Content -->
-                <div class="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center">
+                <div class="flex-1 min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-0 sm:gap-4 lg:gap-8 items-center">
                     <!-- Left Column: Flag Globe / Visual -->
                     <div class="col-span-1 lg:col-span-7 relative group lg:-mt-2">
                         <div id="showcase-stage"
-                            class="relative h-[330px] sm:h-[380px] lg:h-[440px] w-full rounded overflow-hidden bg-transparent">
+                            class="relative h-[290px] sm:h-[340px] lg:h-[440px] w-full rounded overflow-hidden bg-transparent">
                             <iframe id="showcase-frame" title="CV for Visa — Interactive Flag Globe"
                                 src="projects/cv-for-visa.html"
                                 allowtransparency="true"
@@ -640,32 +646,28 @@
                                 class="hidden absolute inset-0 bg-gradient-to-t from-[#1f1726]/15 to-transparent pointer-events-none">
                             </div>
                         </div>
-
-                        <!-- Mobile Arrows: Below Flag Globe, left & right spaced apart -->
-                        <div class="flex lg:hidden items-center justify-between px-6 sm:px-10 mt-2 mb-1">
-                            <button onclick="prevShowcase()" aria-label="Previous project"
-                                class="showcase-prev-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
-                                <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
-                            </button>
-                            <button onclick="nextShowcase(true)" aria-label="Next project"
-                                class="showcase-next-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
-                                <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
-                            </button>
-                        </div>
                     </div>
 
-                    <!-- Right Column: Project Details (aligned straight across with CV coin & flags) -->
-                    <div class="col-span-1 lg:col-span-5 flex flex-col justify-center lg:-mt-2 py-1 lg:py-2">
-                        <div id="showcase-details" class="space-y-3.5 sm:space-y-4 transition-all duration-500">
+                    <!-- Right Column: Project Details (close to Flag Globe) -->
+                    <div class="col-span-1 lg:col-span-5 flex flex-col justify-center -mt-2 sm:mt-0 lg:-mt-2 py-1 lg:py-2">
+                        <div id="showcase-details" class="space-y-3 sm:space-y-4 transition-all duration-500">
                             <!-- Project Number -->
                             <div class="flex items-center">
                                 <span id="showcase-category"
                                     class="font-label-caps text-xs sm:text-sm text-primary tracking-[0.25em] uppercase">Project 1</span>
                             </div>
 
-                            <!-- Main Title -->
-                            <h3 id="showcase-title"
-                                class="font-display-lg text-2xl sm:text-3xl md:text-4xl text-on-surface tracking-tight leading-tight transition-all duration-500">CV for Visa</h3>
+                            <!-- Main Title + Live Link -->
+                            <div class="flex flex-wrap items-center gap-3 sm:gap-3.5">
+                                <h3 id="showcase-title"
+                                    class="font-display-lg text-2xl sm:text-3xl md:text-4xl text-on-surface tracking-tight leading-tight transition-all duration-500">CV for Visa</h3>
+                                <span id="showcase-link-divider" class="h-5 sm:h-6 w-[1px] bg-[#1f1726]/25"></span>
+                                <a id="showcase-link" href="https://cv-for-visa.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1 font-label-caps text-xs sm:text-sm text-primary hover:text-primary-container tracking-[0.2em] uppercase font-bold underline underline-offset-4 decoration-primary/40 hover:decoration-primary transition-colors">
+                                    <span>Here</span>
+                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                            </div>
 
                             <!-- Divider -->
                             <div class="w-16 h-[1px] bg-primary/40 my-3"></div>
@@ -676,8 +678,20 @@
                         </div>
 
                         <!-- Counter -->
-                        <div class="flex items-center justify-end pt-4 border-t border-[#1f1726]/10 mt-5">
+                        <div class="flex items-center justify-end pt-3 sm:pt-4 border-t border-[#1f1726]/10 mt-4 sm:mt-5">
                             <span id="showcase-counter" class="font-sans font-bold text-sm tracking-widest text-primary">1 / 1</span>
+                        </div>
+
+                        <!-- Mobile Arrows: Left & Right below 1 / 1 -->
+                        <div class="flex lg:hidden items-center justify-between pt-3">
+                            <button onclick="prevShowcase()" aria-label="Previous project"
+                                class="showcase-prev-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
+                                <span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+                            </button>
+                            <button onclick="nextShowcase(true)" aria-label="Next project"
+                                class="showcase-next-btn w-10 h-10 rounded-full border border-[#1f1726]/20 hover:border-primary text-on-surface hover:text-primary flex items-center justify-center transition-all bg-white/30 backdrop-blur-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed">
+                                <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1110,8 +1124,9 @@
 
             function resize() {
                 dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
+                const rect = (canvas.parentElement || canvas).getBoundingClientRect();
+                width = Math.max(window.innerWidth + 40, Math.ceil(rect.width));
+                height = Math.max(window.innerHeight + 260, Math.ceil(rect.height));
                 canvas.width = Math.floor(width * dpr);
                 canvas.height = Math.floor(height * dpr);
                 canvas.style.width = width + 'px';
@@ -1120,6 +1135,7 @@
             }
 
             window.addEventListener('resize', resize);
+            if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
             window.addEventListener('pointermove', (e) => {
                 mouse.tx = e.clientX;
                 mouse.ty = e.clientY;
@@ -1255,7 +1271,8 @@
                 category: "Project 1",
                 description: "A comprehensive collection of European and Asian CV templates and official visa formats, thoughtfully organized by country and region. Each layout is structured to meet international embassy and employer standards, allowing you to effortlessly select, customize, and build a polished, visa-ready CV tailored to your exact career goals.",
                 type: "html",
-                htmlUrl: "projects/cv-for-visa.html"
+                htmlUrl: "projects/cv-for-visa.html",
+                liveUrl: "https://cv-for-visa.vercel.app/"
             }
         ];
 
@@ -1343,6 +1360,18 @@
                 if (titleEl) titleEl.innerText = item.title;
                 if (catEl) catEl.innerText = item.category;
                 if (descEl) descEl.innerText = item.description;
+                const linkEl = document.getElementById('showcase-link');
+                const linkDividerEl = document.getElementById('showcase-link-divider');
+                if (linkEl && linkDividerEl) {
+                    if (item.liveUrl) {
+                        linkEl.href = item.liveUrl;
+                        linkEl.classList.remove('hidden');
+                        linkDividerEl.classList.remove('hidden');
+                    } else {
+                        linkEl.classList.add('hidden');
+                        linkDividerEl.classList.add('hidden');
+                    }
+                }
                 if (counterEl) counterEl.innerText = (currentIndex + 1) + ' / ' + PORTFOLIO_CONTENTS.length;
                 if (detailsEl) detailsEl.style.opacity = '1';
                 lastRenderedProjectId = item.id;
@@ -1651,7 +1680,7 @@
             // Uses IntersectionObserver to detect which section is in view
             // and applies the gold active style to the corresponding nav link.
             const sections = document.querySelectorAll('header[id], section[id]');
-            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]:not(.brand-logo)');
 
             function updateActiveNavLink(activeId) {
                 navLinks.forEach(link => {
