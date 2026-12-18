@@ -416,7 +416,15 @@
         class="fixed top-0 w-full z-50 bg-white/55 backdrop-blur-xl border-b border-[#1f1726]/10 md:hidden flex justify-between items-center px-margin-mobile py-3.5">
         <a id="mobile-brand-logo" class="brand-logo md-logo text-[22px] sm:text-[25px] tracking-[0.16em]" href="#">MD. SHAHED</a>
         <button id="mobile-menu-btn" aria-label="Open menu" class="text-primary p-1 rounded focus:outline-none">
-            <span id="mobile-menu-icon" class="material-symbols-outlined text-[26px]">menu</span>
+            <svg id="mobile-menu-icon-open" viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg id="mobile-menu-icon-close" viewBox="0 0 24 24" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
         </button>
     </nav>
 
@@ -435,7 +443,10 @@
             <span class="font-display-lg text-headline-md text-primary tracking-[0.15em] uppercase">MD.Shahed</span>
             <button id="mobile-menu-close" aria-label="Close menu"
                 class="text-on-surface-variant hover:text-primary transition-colors duration-200 p-1">
-                <span class="material-symbols-outlined text-3xl">close</span>
+                <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
             </button>
         </div>
 
@@ -482,13 +493,15 @@
         const mobileMenuClose = document.getElementById('mobile-menu-close');
         const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
         const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+        const mobileMenuIconOpen = document.getElementById('mobile-menu-icon-open');
+        const mobileMenuIconClose = document.getElementById('mobile-menu-icon-close');
 
         function openMobileMenu() {
             mobileMenuDrawer.classList.remove('translate-x-full');
             mobileMenuOverlay.classList.remove('hidden');
             setTimeout(() => mobileMenuOverlay.classList.remove('opacity-0'), 10);
-            mobileMenuIcon.textContent = 'close';
+            if (mobileMenuIconOpen) mobileMenuIconOpen.classList.add('hidden');
+            if (mobileMenuIconClose) mobileMenuIconClose.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
@@ -496,7 +509,8 @@
             mobileMenuDrawer.classList.add('translate-x-full');
             mobileMenuOverlay.classList.add('opacity-0');
             setTimeout(() => mobileMenuOverlay.classList.add('hidden'), 300);
-            mobileMenuIcon.textContent = 'menu';
+            if (mobileMenuIconOpen) mobileMenuIconOpen.classList.remove('hidden');
+            if (mobileMenuIconClose) mobileMenuIconClose.classList.add('hidden');
             document.body.style.overflow = '';
         }
 
