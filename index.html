@@ -195,6 +195,36 @@
             width: 0.5em;
         }
 
+        .drawer-logo {
+            display: inline-block;
+            font-family: 'Fraunces', Georgia, serif !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.12em;
+            color: #9c6c1e;
+            white-space: nowrap;
+            user-select: none;
+            line-height: 1.15;
+            background: transparent;
+            text-transform: uppercase;
+        }
+
+        .drawer-logo .kinetic-dot {
+            font-size: 1.15em;
+            line-height: 0.82;
+        }
+
+        .drawer-logo span {
+            display: inline-block;
+            position: relative;
+            transform-origin: center bottom;
+            will-change: transform;
+            font-weight: 700;
+        }
+
+        .drawer-logo .space {
+            width: 0.32em;
+        }
+
         .font-handwritten {
             font-family: 'Dancing Script', cursive, sans-serif;
         }
@@ -419,12 +449,12 @@
 
     <!-- Navigation Drawer -->
     <div id="mobile-menu-drawer"
-        class="fixed top-0 right-0 h-full w-72 max-w-[85vw] z-[70] bg-[#f8f2f5]/95 backdrop-blur-xl border-l border-[#1f1726]/10 flex flex-col pt-6 pb-10 px-8 translate-x-full transition-transform duration-300 ease-in-out"
+        class="fixed top-0 right-0 h-full w-80 max-w-[88vw] z-[70] bg-[#f8f2f5]/95 backdrop-blur-xl border-l border-[#1f1726]/10 flex flex-col pt-6 pb-10 px-7 translate-x-full transition-transform duration-300 ease-in-out"
         role="dialog" aria-modal="true" aria-label="Navigation menu">
 
         <!-- Drawer Header -->
-        <div class="flex justify-between items-center mb-10">
-            <span class="font-display-lg text-headline-md text-primary tracking-[0.15em] uppercase">MD.Shahed</span>
+        <div class="flex justify-between items-center gap-3 mb-10">
+            <span id="drawer-brand-logo" class="drawer-logo text-[26px] sm:text-[28px] md:text-[30px]">MD.SHAHED</span>
             <button id="mobile-menu-close" aria-label="Close menu"
                 class="text-on-surface-variant hover:text-primary transition-colors duration-200 p-1 cursor-pointer">
                 <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1331,7 +1361,8 @@
                 category: "Project 2",
                 description: "Share Exchange BD is a dedicated online marketplace for buying and selling building and real-estate shares. Building owners, shareholders, and prospective buyers can easily explore verified listings, submit custom offers, and trade property shares with complete clarity and transparency.",
                 type: "html",
-                htmlUrl: "projects/share-exchange-bd/index.html"
+                htmlUrl: "projects/share-exchange-bd/index.html",
+                liveUrl: "https://share-exchange-bd.vercel.app/"
             },
             {
                 id: 'project-3',
@@ -1339,7 +1370,8 @@
                 category: "Project 3",
                 description: "Home Nest is a dedicated online shopping website for stylish home decor and everyday organizing essentials. Featuring five curated products designed for living, dining, and vanity spaces, it offers seamless selection along with bKash checkout and WhatsApp ordering.",
                 type: "html",
-                htmlUrl: "projects/home-nest/index.html"
+                htmlUrl: "projects/home-nest/index.html",
+                liveUrl: "https://home-nest-organization.vercel.app/"
             }
         ];
 
@@ -2289,7 +2321,7 @@
         }
 
         function initAllKineticLogos() {
-            ['header-brand-logo', 'footer-brand-logo'].forEach((id) => {
+            ['header-brand-logo', 'drawer-brand-logo', 'footer-brand-logo'].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) initLogoMotion(el);
             });
