@@ -23,6 +23,14 @@
       "use": "@vercel/static"
     },
     {
+      "src": "projects/share-exchange-bd/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "projects/home-nest/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "api/send-email.js",
       "use": "@vercel/node"
     }

@@ -1324,6 +1324,22 @@
                 type: "html",
                 htmlUrl: "projects/cv-for-visa.html",
                 liveUrl: "https://cv-for-visa.vercel.app/"
+            },
+            {
+                id: 'project-2',
+                title: "Share Exchange BD",
+                category: "Project 2",
+                description: "Share Exchange BD is a dedicated online marketplace for buying and selling building and real-estate shares. Building owners, shareholders, and prospective buyers can easily explore verified listings, submit custom offers, and trade property shares with complete clarity and transparency.",
+                type: "html",
+                htmlUrl: "projects/share-exchange-bd/index.html"
+            },
+            {
+                id: 'project-3',
+                title: "Home Nest",
+                category: "Project 3",
+                description: "Home Nest is a dedicated online shopping website for stylish home decor and everyday organizing essentials. Featuring five curated products designed for living, dining, and vanity spaces, it offers seamless selection along with bKash checkout and WhatsApp ordering.",
+                type: "html",
+                htmlUrl: "projects/home-nest/index.html"
             }
         ];
 
@@ -1347,7 +1363,7 @@
         let showcaseInterval = null;
         let showcasePaused = false;
         let lastRenderedProjectId = null;
-        const SHOWCASE_AUTOPLAY_DELAY = 6000;
+        const SHOWCASE_AUTOPLAY_DELAY = 7500;
 
         function initPortfolio() {
             renderProfile();
@@ -1361,8 +1377,14 @@
             const stage = document.getElementById('showcase-stage');
             if (!stage || stage.dataset.hoverBound) return;
             stage.dataset.hoverBound = '1';
+            let resumeTimer = null;
             stage.addEventListener('mouseenter', () => { showcasePaused = true; });
             stage.addEventListener('mouseleave', () => { showcasePaused = false; });
+            stage.addEventListener('touchstart', () => {
+                showcasePaused = true;
+                if (resumeTimer) clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(() => { showcasePaused = false; }, 10000);
+            }, { passive: true });
         }
 
         function renderShowcase() {
