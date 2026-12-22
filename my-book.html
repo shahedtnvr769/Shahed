@@ -102,6 +102,15 @@
 
             function attach() {
                 try {
+                    const doc = frame.contentDocument;
+                    if (doc && doc.head && !doc.getElementById('transparent-book-override')) {
+                        const st = doc.createElement('style');
+                        st.id = 'transparent-book-override';
+                        st.textContent =
+                            'html, body, #root, #root > main, #root > main > div { background: transparent !important; background-color: transparent !important; }' +
+                            '#root > main > div > div[aria-hidden="true"] { display: none !important; }';
+                        doc.head.appendChild(st);
+                    }
                     const cw = frame.contentWindow;
                     if (!cw) return;
                     const forwardMove = (e) => {
