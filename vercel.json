@@ -7,11 +7,19 @@
       "use": "@vercel/static"
     },
     {
+      "src": "my-book.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "profile.jpg",
       "use": "@vercel/static"
     },
     {
       "src": "projects/*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "projects/book/**",
       "use": "@vercel/static"
     },
     {
@@ -23,6 +31,14 @@
     {
       "src": "/api/send-email",
       "dest": "/api/send-email.js"
+    },
+    {
+      "src": "/my-book",
+      "dest": "/my-book.html"
+    },
+    {
+      "src": "/my-book.html",
+      "dest": "/my-book.html"
     },
     {
       "src": "/profile.jpg",
